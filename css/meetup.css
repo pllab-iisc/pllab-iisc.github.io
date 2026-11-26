@@ -61,3 +61,13 @@ details p { margin: 0.5rem 0 0.25rem; max-width: var(--measure); color: var(--in
 @media (max-width: 34rem) {
   .slot, .pause { grid-template-columns: 1fr; gap: 0.15rem; }
 }
+
+/* ---------- Hero ---------- */
+/* the blinking cursor after the title belongs to the PL Lab home page only */
+.hero h1::after { content: none; }
+
+/* ---------- Participants ---------- */
+.participant-list { columns: 3; column-gap: 3rem; max-width: 60rem; }
+.participant-list li { break-inside: avoid; }
+@media (max-width: 52rem) { .participant-list { columns: 2; } }
+@media (max-width: 30rem) { .participant-list { columns: 1; } }

@@ -101,7 +101,7 @@
   }
 
   function render() {
-    const out = document.getElementById("programme");
+    const out = document.getElementById("programme-list");
     if (!out) return;
     let html = "";
     let open = false;

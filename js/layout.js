@@ -7,6 +7,72 @@
   const onHome = page === "home";
   const home = onHome ? "" : root + "index.html";
 
+  /* ---------- Light / dark theme ----------
+     The site follows the visitor's system or browser setting. Once they use the button,
+     their choice is kept in localStorage and set as data-theme on <html>. */
+  const docEl = document.documentElement;
+  const KEY = "theme";
+  const systemLight = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+
+  function savedTheme() {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+  function saveTheme(theme) {
+    try { localStorage.setItem(KEY, theme); } catch (e) { /* private mode: the choice lasts for this page only */ }
+  }
+  function currentTheme() {
+    return docEl.dataset.theme || (systemLight && systemLight.matches ? "light" : "dark");
+  }
+
+  // Apply a saved choice straight away, before the page is drawn
+  const saved = savedTheme();
+  if (saved === "light" || saved === "dark") docEl.dataset.theme = saved;
+
+  const ICON_SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/>' +
+    '<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const ICON_MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.4A8.5 8.5 0 1 1 10.6 3.5a6.6 6.6 0 0 0 9.9 9.9z"/></svg>';
+
+  // The button shows the theme it switches to
+  function syncToggle() {
+    const light = currentTheme() === "light";
+    const label = light ? "Switch to dark theme" : "Switch to light theme";
+    document.querySelectorAll(".theme-toggle").forEach(function (btn) {
+      btn.innerHTML = light ? ICON_MOON : ICON_SUN;
+      btn.setAttribute("aria-label", label);
+      btn.title = label;
+    });
+  }
+
+  // Browser bar colour on phones
+  function syncThemeColor() {
+    if (!docEl.dataset.theme) return; // the media-specific <meta> tags handle the system setting
+    const colour = docEl.dataset.theme === "light" ? "#ffffff" : "#000000";
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = colour; });
+  }
+
+  function toggleTheme() {
+    const next = currentTheme() === "light" ? "dark" : "light";
+    docEl.dataset.theme = next;
+    saveTheme(next);
+    syncToggle();
+    syncThemeColor();
+  }
+
+  if (systemLight) {
+    if (systemLight.addEventListener) systemLight.addEventListener("change", syncToggle);
+    else if (systemLight.addListener) systemLight.addListener(syncToggle);
+  }
+
+  function addToggle(container) {
+    if (!container || container.querySelector(".theme-toggle")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "theme-toggle";
+    btn.addEventListener("click", toggleTheme);
+    container.appendChild(btn);
+  }
+
+  /* ---------- Header and footer ---------- */
   const NAV = [
     ["research",     "Research",     home + "#research"],
     ["courses",      "Courses",      root + "html/courses.html"],
@@ -19,12 +85,9 @@
     return '<a href="' + n[2] + '"' + current + ">" + n[1] + "</a>";
   }).join("\n      ");
 
-  // Logo mark in a single colour that matches the visitor's light or dark theme
+  // Single-colour logo mark; the light theme darkens it (see --logo-filter in css/base.css)
   function logo(size) {
-    return '<picture>' +
-      '<source srcset="' + root + 'images/logo-mark-light.png" media="(prefers-color-scheme: dark)">' +
-      '<img src="' + root + 'images/logo-mark-dark.png" alt="" width="' + size + '" height="' + size + '">' +
-      '</picture>';
+    return '<img class="logo-mark" src="' + root + 'images/logo-mark-light.png" alt="" width="' + size + '" height="' + size + '">';
   }
 
   const HEADER =
@@ -33,13 +96,15 @@
     '    ' + logo(34) +
     '    <span class="brand-name">PL Lab</span><span class="brand-inst">IISc</span>' +
     "  </a>" +
-    '  <nav aria-label="Sections">' + nav + "</nav>" +
+    '  <div class="topbar-end">' +
+    '    <nav aria-label="Sections">' + nav + "</nav>" +
+    "  </div>" +
     "</div>";
 
   const FOOTER =
     '<div class="wrap footer-inner">' +
     '  <div class="footer-brand">' +
-    '    ' + logo(44) +
+    '    <a class="footer-home" href="' + (onHome ? "#top" : home) + '" aria-label="Programming Languages Lab home">' + logo(44) + "</a>" +
     "    <address>" +
     "      Programming Languages Lab<br>" +
     "      Department of Computer Science and Automation<br>" +
@@ -52,8 +117,14 @@
     "  </div>" +
     "</div>";
 
+  // Pages with their own header (such as event pages) keep it; the others get the lab header
   const header = document.getElementById("site-header");
-  if (header) header.innerHTML = HEADER;
+  if (header) {
+    if (!header.children.length) header.innerHTML = HEADER;
+    addToggle(header.querySelector(".topbar-end") || header.querySelector(".topbar-inner") || header);
+  }
+  syncToggle();
+  syncThemeColor();
 
   function fillFooter() {
     const footer = document.getElementById("site-footer");
