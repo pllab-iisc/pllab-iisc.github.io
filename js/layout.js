@@ -75,8 +75,8 @@
   /* ---------- Header and footer ---------- */
   const NAV = [
     ["research",     "Research",     home + "#research"],
-    ["courses",      "Courses",      root + "html/courses.html"],
-    ["publications", "Publications", root + "html/publications.html"],
+    ["courses",      "Courses",      root + "courses.html"],
+    ["publications", "Publications", root + "publications.html"],
     ["people",       "People",       home + "#people"]
   ];
 

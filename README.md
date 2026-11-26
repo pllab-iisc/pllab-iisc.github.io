@@ -8,11 +8,10 @@ Most content (people, courses, publications, alumni) and the shared header and f
 ## Files
 ```
 index.html            Home page: hero, News, Research, Courses, Recent publications, People, Joining the lab
-html/
-  courses.html        All courses with past offerings
-  publications.html   All publications, by year or by topic
-  people.html         Faculty and current members
-  alumni.html         Former students
+courses.html          All courses with past offerings
+publications.html     All publications, by year or by topic
+people.html           Faculty and current members
+alumni.html           Former students
 css/
   base.css            Shared by every page: colours, fonts, header, headings, name and paper lists, footer
   home.css            Home page only: hero, news, research, joining
@@ -20,6 +19,7 @@ css/
   people.css          Faculty cards and member lists (home page and people page)
   publications.css    Year / topic tabs
   alumni.css          Alumni layout
+events/               Event pages
 js/
   layout.js           Header (nav) and footer for every page
   people.js           Faculty and current members
@@ -75,16 +75,16 @@ The second field is the topic, used by the "By topic" tab. It must be one of the
 Edit the nav links in `NAV`, and the address and footer links in `FOOTER`. The change applies to every page.
 
 ## Adding a new page
-- Copy an existing page in `html/` (for example `courses.html`) and rename it.
+- Copy an existing HTML page (for example `courses.html`) and rename it.
 - Change the `<title>`, the `data-page` value on `<body>`, and the content inside `<main>`.
-- Keep `data-root="../"` on `<body>`, and keep the `site-header`, `layout.js` and `site-footer` lines as they are.
+- Keep `data-root=""` on `<body>`, and keep the `site-header`, `layout.js` and `site-footer` lines as they are.
+- Pages in `events/` are one folder down: they use `data-root="../"` and refer to other folders with `../` (for example `../css/base.css`).
 - To show it in the nav, add a line to `NAV` in `js/layout.js`, using the same key as `data-page`:
   ```js
-  ["newpage", "New page", root + "html/newpage.html"],
+  ["newpage", "New page", root + "newpage.html"],
   ```
 - If the page needs its own styles, add `css/newpage.css` and link it after `base.css`.
 
-Pages in `html/` refer to other folders with `../` (for example `../css/base.css`, `../images/...`). `index.html` uses them without `../`.
 
 ## Previewing
 
