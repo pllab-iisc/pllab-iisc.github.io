@@ -7,7 +7,7 @@
 }
 .facts dt { font: 600 1.05rem/1.6 var(--mono); color: var(--accent); }
 .facts dd { margin: 0; }
-.facts dd a { margin-left: 0.35rem; font-family: var(--mono); font-weight: 600; }
+.facts dd.venue { display: flex; align-items: flex-start; gap: 0.85rem; }
 @media (max-width: 30rem) { .facts > div { grid-template-columns: 1fr; gap: 0.1rem; } }
 
 /* ---------- Programme ---------- */

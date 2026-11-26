@@ -38,7 +38,7 @@
     [2021, "LOG", "On the Expressiveness of TPTL in the Pointwise and Continuous Semantics", "Raveendra Holla, Nabarun Deka, Deepak D'Souza", "FSTTCS 2021", "https://doi.org/10.4230/LIPIcs.FSTTCS.2021.45"],
     [2021, "SYN", "GenSys: A Scalable Fixed-point Engine for Maximal Controller Synthesis over Infinite State Spaces", "Stanly Samuel, Deepak D'Souza, Raghavan Komondoor", "ESEC/FSE 2021, Demonstrations", KR + "fse2021-tool.pdf"],
     [2021, "SYN", "Specification Synthesis with Constrained Horn Clauses", "Sumanth Prabhu, Grigory Fedyukovich, Kumar Madhukar, Deepak D'Souza", "PLDI 2021 (Distinguished Paper Award)", ""],
-    [2021, "SA",  "Static Analysis for Detecting High-Level Races in RTOS Kernels", "Rekha Pai, Abhishek Singh, Deepak D'Souza, Meenakshi D'Souza, Prathibha Prakash", "Formal Methods in System Design 58(1–2), 2021", ""],
+    [2021, "SA",  "Static Analysis for Detecting High-Level Races in RTOS Kernels", "Rekha Pai, Abhishek Singh, Deepak D'Souza, Meenakshi D'Souza, Prathibha Prakash", "Formal Methods in System Design 58(1-2), 2021", ""],
     [2021, "SA",  "Data Flow Analysis of Asynchronous Systems using Infinite Abstract Domains", "Snigdha Athaiya, Raghavan Komondoor, K. Narayan Kumar", "ESOP 2021", KR + "esop2021.pdf"],
 
     [2020, "SA",  "Static Race Detection for RTOS Applications", "Rishi Tulsyan, Rekha Pai, Deepak D'Souza", "FSTTCS 2020", "https://drops.dagstuhl.de/opus/volltexte/2020/13298/pdf/LIPIcs-FSTTCS-2020-57.pdf"],
@@ -121,7 +121,7 @@
     [2005, "LOG", "Fault Diagnosis using Timed Automata", "Patricia Bouyer, Fabrice Chevalier, Deepak D'Souza", "FoSSaCS 2005", DD + "fossacs05-075.ps"],
     [2005, "SA",  "Dependent Types for Program Understanding", "Raghavan Komondoor, G. Ramalingam, Satish Chandra, John Field", "TACAS 2005", KH + "tacas05.pdf"],
 
-    [2004, "LOG", "On Timed Automata with Input-Determined Guards", "Deepak D'Souza, Nicolas Tabareau", "FORMATS–FTRTFT 2004", DD + "idta.ps"],
+    [2004, "LOG", "On Timed Automata with Input-Determined Guards", "Deepak D'Souza, Nicolas Tabareau", "FORMATS-FTRTFT 2004", DD + "idta.ps"],
 
     [2003, "SYN", "Timed Control with Partial Observability", "Patricia Bouyer, Deepak D'Souza, P. Madhusudan, Antoine Petit", "CAV 2003", DD + "cav129.ps"],
     [2003, "VER", "Checking Consistency of SDL+MSC Specifications", "Deepak D'Souza, Madhavan Mukund", "SPIN 2003", DD + "spin.ps"],

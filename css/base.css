@@ -87,6 +87,19 @@ h1, h2, h3, h4, h5 { font-family: var(--head); color: var(--ink); }
 .btn-ghost:hover { background: var(--accent); color: var(--on-accent); }
 .btn-light { background: var(--ink); color: var(--paper); }
 
+/* ---------- Map pin button (home hero, meetup venue) ---------- */
+.map-link {
+  flex: none;
+  display: grid; place-items: center;
+  width: 2.6rem; height: 2.6rem;
+  border-radius: var(--radius);
+  color: var(--accent);
+  border: 1px solid var(--rule-strong);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.map-link svg { width: 1.3rem; height: 1.3rem; }
+.map-link:hover { border-color: var(--accent); background: var(--accent-soft); }
+
 /* ---------- Top bar ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 10;
