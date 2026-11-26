@@ -6,14 +6,20 @@
   border-radius: var(--radius);
   padding: 1.6rem;
 }
-.avatar {
+/* Photo, or initials when there is no photo (faculty cards and member lists) */
+.avatar, .member-photo {
+  flex: none;
   display: grid; place-items: center;
-  width: 4rem; height: 4rem;
+  overflow: hidden;
   border-radius: var(--radius);
+  background: var(--surface);
   border: 1px solid var(--rule-strong);
-  color: var(--accent);
-  font: 700 1.2rem var(--mono);
+  color: var(--muted);
 }
+.avatar img, .member-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar { width: 5rem; height: 5rem; font: 700 1.3rem var(--mono); }
+.member-photo { width: 2.75rem; height: 2.75rem; font: 600 0.95rem var(--mono); }
+.avatar:not(.no-photo), .member-photo:not(.no-photo) { border-color: transparent; }
 
 a.person { color: inherit; text-decoration: none; transition: border-color 0.15s ease; }
 a.person:hover { border-color: var(--accent); }
@@ -40,8 +46,10 @@ a.person:hover h4 { color: var(--accent); }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas:
     "phd mtech"
-    "mtr ra";
-  grid-template-rows: auto 1fr;
+    "mtr mtech"
+    "ra  btech";
+  grid-template-rows: auto auto 1fr;
+  align-items: start;
   gap: 2.5rem 3rem;
   margin-top: 2.75rem;
 }
@@ -50,7 +58,15 @@ a.person:hover h4 { color: var(--accent); }
 .g-phd   { grid-area: phd; }
 .g-mtr   { grid-area: mtr; }
 .g-mtech { grid-area: mtech; }
+.g-btech { grid-area: btech; }
 @media (max-width: 36rem) {
   .members { grid-template-columns: 1fr; grid-template-areas: none; gap: 2.25rem; }
-  .g-ra, .g-phd, .g-mtr, .g-mtech { grid-area: auto; }
+  .g-ra, .g-phd, .g-mtr, .g-mtech, .g-btech { grid-area: auto; }
 }
+
+/* one member: photo, then name (and note) */
+.roster li.member { flex-wrap: nowrap; gap: 0.85rem; padding: 0.55rem 0; }
+.member-text { display: flex; flex-direction: column; min-width: 0; }
+.member-text > a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 1px; }
+.member-text > a:hover { color: var(--accent); }
+.member-text small { color: var(--muted); font-size: 0.88rem; }

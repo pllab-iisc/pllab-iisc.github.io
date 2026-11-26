@@ -34,6 +34,7 @@ images/
   favicon.ico, favicon-32.png, favicon-48.png, apple-touch-icon.png   Tab and home-screen icons
   logo-mark-light.png Single-colour logo mark for the header and footer (darkened in the light theme)
   logo.png            Full logo, used as the link-preview image
+  people/             Photos of current members (see "Photos of current members")
   csa-logo.png, iisc-logo.png   Logos in the footer
 .nojekyll             Tells GitHub Pages to serve the files as they are
 ```
@@ -48,9 +49,16 @@ In `index.html`, add a new `<li>` at the top of the list under `<!-- News -->`:
 ### Current students and staff (`js/people.js`)
 Add a line to the right group in `MEMBERS`. Keep each list in order of joining.
 ```js
-["Name", "https://personal-site.example", "Optional note, e.g. co-advisor"],
+["Name", "https://personal-site.example", "Optional note, e.g. co-advisor", "photo.jpg"],
 ```
-Groups are `phd`, `mtr` (M.Tech Research), `mtech` and `ra` (Research Assistant). Faculty are in `FACULTY` at the top of the same file.
+Groups are `phd`, `mtr` (M.Tech Research), `mtech`, `btech` (B.Tech ISP / project students) and `ra` (Research Assistant). Faculty are in `FACULTY` at the top of the same file.
+
+### Photos of current members
+Put the photo in `images/people/` and write its file name as the last item of the person's line in `js/people.js` (or in `photo` for faculty):
+```js
+["Alan Jojo", "https://alanjojo.gitlab.io/", "", "alan-jojo.jpg"],
+```
+Photos are cropped to a square from the centre. People without a photo show their initials instead.
 
 ### When a student graduates
 Remove them from `js/people.js` and add them to `ALUMNI` in `js/alumni.js`:
