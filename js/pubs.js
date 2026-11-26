@@ -179,29 +179,41 @@
     });
   }
 
-  const recent = document.getElementById("recent-pubs");
-  if (recent) {
-    const n = parseInt(recent.dataset.limit, 10) || 10;
-    fillByYear(recent, sorted.slice(0, n));
-  }
 
   const byYear = document.getElementById("by-year");
   if (byYear) fillByYear(byYear, sorted);
 
-  const byTopic = document.getElementById("by-topic");
-  if (byTopic) {
+  // "All", then one tab per topic; every tab lists its papers by year
+  const tabBar = document.querySelector(".tabs");
+  const topicLists = document.getElementById("by-topic");
+  if (tabBar && topicLists) {
+    const allTab = document.getElementById("tab-year");
+    if (allTab) allTab.appendChild(el("span", "count", String(sorted.length)));
     Object.keys(TOPICS).forEach(function (key) {
       const group = sorted.filter(function (p) { return p[1] === key; });
       if (!group.length) return;
-      byTopic.appendChild(el("h2", "sub", TOPICS[key] + " (" + group.length + ")"));
+      const id = key.toLowerCase();
+      const tab = el("button", null, TOPICS[key]);
+      tab.type = "button";
+      tab.id = "tab-topic-" + id;
+      tab.dataset.hash = "topic-" + id;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-selected", "false");
+      tab.setAttribute("aria-controls", "topic-" + id + "-list");
+      tab.tabIndex = -1;
+      tab.appendChild(el("span", "count", String(group.length)));
+      tabBar.appendChild(tab);
       const ol = el("ol", "papers");
-      group.forEach(function (p) { ol.appendChild(item(p, true)); });
-      byTopic.appendChild(ol);
+      ol.id = "topic-" + id + "-list";
+      ol.setAttribute("role", "tabpanel");
+      ol.setAttribute("aria-labelledby", tab.id);
+      ol.hidden = true;
+      fillByYear(ol, group);
+      topicLists.appendChild(ol);
     });
-  }
 
-  const tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs [role="tab"]'));
-  if (tabs.length) {
+    const tabs = Array.prototype.slice.call(tabBar.querySelectorAll('[role="tab"]'));
+    // The address keeps the chosen topic, so it can be linked to: publications.html#topic-ver
     const select = function (tab, focus) {
       tabs.forEach(function (t) {
         const on = t === tab;
@@ -210,7 +222,7 @@
         document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
       });
       if (focus) tab.focus();
-      history.replaceState(null, "", tab.id === "tab-topic" ? "#topic" : location.pathname);
+      history.replaceState(null, "", tab.dataset.hash ? "#" + tab.dataset.hash : location.pathname + location.search);
     };
     tabs.forEach(function (t, i) {
       t.addEventListener("click", function () { select(t, false); });
@@ -222,6 +234,10 @@
         }
       });
     });
-    if (location.hash === "#topic") select(document.getElementById("tab-topic"), false);
+
+    // "#topic" (older links) opens the first topic
+    const hash = location.hash.slice(1);
+    const wanted = tabs.filter(function (t) { return t.dataset.hash && (t.dataset.hash === hash || hash === "topic"); })[0];
+    if (wanted) select(wanted, false);
   }
 })();

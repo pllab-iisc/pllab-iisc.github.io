@@ -7,18 +7,16 @@ Most content (people, courses, publications, alumni) and the shared header and f
 
 ## Files
 ```
-index.html            Home page: hero, News, Research, Courses, Recent publications, People, Joining the lab
+index.html            Home page: hero, News, Research, Joining the lab
 courses.html          All courses with past offerings
-publications.html     All publications, by year or by topic
-people.html           Faculty and current members
-alumni.html           Former students
+publications.html     All publications, or one topic at a time
+people.html           Faculty, current members and alumni
 css/
   base.css            Shared by every page: colours, fonts, header, hero, headings, name and paper lists, footer
   home.css            Home page only: the hero's cursor and lattice, news, research, joining
-  courses.css         Course cards (home page and courses page)
-  people.css          Faculty cards and member lists (home page and people page)
+  courses.css         Course cards
+  people.css          People page: faculty cards, member photos, alumni list
   publications.css    Year / topic tabs
-  alumni.css          Alumni layout
   event.css           Shared by every event page: event details, programme, participant list
 events/               One page per event, each with its own programme file:
   iiitb-iisc-meetup-2026.html   IIITB - IISc Meetup, 28 November 2026
@@ -58,7 +56,7 @@ Put the photo in `images/people/` and write its file name as the last item of th
 ```js
 ["Alan Jojo", "https://alanjojo.gitlab.io/", "", "alan-jojo.jpg"],
 ```
-Photos are cropped to a square from the centre. People without a photo show their initials instead.
+Photos are shown 4:5 and other shapes are trimmed to fit. About 480 x 600 px is enough; larger files only slow the page down. People without a photo show their initials instead.
 
 ### When a student graduates
 Remove them from `js/people.js` and add them to `ALUMNI` in `js/alumni.js`:
@@ -74,14 +72,14 @@ When a new offering starts:
 
 If an old offering has no page any more, keep the year with an empty link, `["2019", ""]`. It is still shown, but not as a link.
 
-To add a new course, copy an existing `{ ... }` block and edit it. The home page shows only the code and title; the courses page also shows the description and offerings.
+To add a new course, copy an existing `{ ... }` block and edit it. Keep `desc` to two or three sentences: what the course is about, then its main topics.
 
 ### Publications (`js/pubs.js`)
 Add a line to `PUBS`, at the top of its year:
 ```js
 [2026, "VER", "Paper Title", "Author One, Author Two", "Venue 2026", "https://link-to-pdf-or-doi"],
 ```
-The second field is the topic, used by the "By topic" tab. It must be one of the keys in `TOPICS` (`SA`, `VER`, `SYN`, `LOG`, `SEC`, `SE`, `OTH`). The home page shows the 10 most recent automatically. Links ending in `.pdf` show as "PDF", others as "Link".
+The second field is the topic: each topic has its own tab next to "All", and `publications.html#topic-ver` (the key in lower case) opens that tab directly. It must be one of the keys in `TOPICS` (`SA`, `VER`, `SYN`, `LOG`, `SEC`, `SE`, `OTH`). Links ending in `.pdf` show as "PDF", others as "Link".
 
 ### Event pages (`events/`)
 Each event has two files in `events/` with the same name: the page (`.html`) and its programme (`.js`). They share `css/event.css` and `js/event.js`, so a new event needs no new CSS or JavaScript.
@@ -95,12 +93,12 @@ To add an event:
 
 `PROGRAMME` is read top to bottom. Each entry is one of:
 ```js
-{ session: "Theme", chair: "Name" },                 // starts a session; leave chair "" if not decided
+{ session: "Theme", chair: "Name" },                 // starts a session
 { time: "10:00-10:20", kind: "Short talk",           // a talk
   title: "...", speakers: "Name, Name", abstract: "..." },
 { time: "11:05-11:15", pause: "Break" },             // a break, lunch, tea
 ```
-Leave `title` as `""` to show "Title to be announced", and `abstract` as `""` if there is none.
+Leave `chair` as `""` if not decided, `title` as `""` to show "Title to be announced", and `abstract` as `""` if there is none.
 
 ### Header, nav and footer (`js/layout.js`)
 Edit the nav links in `NAV`, and the address and footer links in `FOOTER`. The change applies to every page.

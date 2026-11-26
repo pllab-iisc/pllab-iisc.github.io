@@ -26,26 +26,26 @@
   const MEMBERS = [
     { key: "phd", title: "PhD", people: [
       ["Sajiv Kumar J. S.", "https://www.csa.iisc.ac.in/people/sajiv-kumar-j-s/", "", ""],
-      ["Raseek C", "https://gecskp.ac.in/faculty/20/raseek-c", "", ""],
+      ["Raseek C", "https://gecskp.ac.in/faculty/20/raseek-c", "", "raseek_c.jpg"],
       ["Alvin George", "", "", ""],
-      ["Abhishek Uppar", "https://www.linkedin.com/in/abhishek-u-34159535/", "", ""],
-      ["Alan Jojo", "https://alanjojo.gitlab.io/", "", ""]
+      ["Abhishek Uppar", "https://www.linkedin.com/in/abhishek-u-34159535/", "", "abhishek_uppar.jpeg"],
+      ["Alan Jojo", "https://alanjojo.gitlab.io/", "", "alan_jojo.jpg"]
     ]},
     { key: "mtr", title: "M.Tech (Research)", people: [
-      ["Vikrant Singh Jaryal", "https://www.csa.iisc.ac.in/people/vikrant-singh-jaryal/", "", ""]
+      ["Vikrant Singh Jaryal", "https://www.csa.iisc.ac.in/people/vikrant-singh-jaryal/", "", "vikrant_jaryal.jpg"]
     ]},
     { key: "mtech", title: "M.Tech", people: [
       ["Rahul Jose", "https://www.csa.iisc.ac.in/people/rahul-jose/", "", "rahul_jose.jpeg"],
-      ["Melchizedek T.P.", "https://melchizedektp.github.io/", "", ""],
-      ["T Namratha", "https://www.csa.iisc.ac.in/people/t-namratha/", "", ""],
-      ["Ancita Lewis", "https://www.csa.iisc.ac.in/people/ancita-lewis/", "", ""],
-      ["Vivek Kumar", "https://www.csa.iisc.ac.in/people/vivek-kumar-2/", "", ""],
-      ["Aditya Namdev Dhodade", "https://www.csa.iisc.ac.in/people/aditya-namdev-dhodade/", "", ""],
-      ["Adityakumar Panchal", "https://www.csa.iisc.ac.in/people/adityakumar-panchal/", "", ""]
+      ["Melchizedek T.P.", "https://melchizedektp.github.io/", "", "melchizedek_tp.jpg"],
+      ["T Namratha", "https://www.csa.iisc.ac.in/people/t-namratha/", "", "t_namratha.jpg"],
+      ["Ancita Lewis", "https://www.csa.iisc.ac.in/people/ancita-lewis/", "", "ancita_lewis.jpeg"],
+      ["Vivek Kumar", "https://www.csa.iisc.ac.in/people/vivek-kumar-2/", "", "vivek_kumar.jpg"],
+      ["Aditya Namdev Dhodade", "https://www.csa.iisc.ac.in/people/aditya-namdev-dhodade/", "", "aditya_dhodade.jpeg"],
+      ["Adityakumar Panchal", "https://www.csa.iisc.ac.in/people/adityakumar-panchal/", "", "adityakumar_panchal.jpg"]
     ]},
-    { key: "btech", title: "B.Tech (ISP / Project)", people: [
+    { key: "btech", title: "B.Tech", people: [
       ["Naman Mishra", "", "", ""],
-      ["Omar Muhammad", "", "", ""],
+      ["Omar Muhammad", "https://www.linkedin.com/in/omar-muhammad-72631b231/", "", "omar_muhammad.jpg"],
       ["Ayush Priyadarshi", "", "", ""]
     ]},
     { key: "ra", title: "Research Assistant", people: [
@@ -97,40 +97,31 @@
     FACULTY.forEach(function (f) {
       const a = el("a", "person");
       a.href = f.url;
-      a.appendChild(avatar("avatar", f.photo, f.initials || initialsOf(f.name)));
+      a.appendChild(avatar("photo", f.photo, f.initials || initialsOf(f.name)));
       const d = el("div");
-      d.appendChild(el("h4", null, f.name));
-      d.appendChild(el("p", "role", f.role));
-      d.appendChild(el("p", null, f.area));
+      d.appendChild(el("h3", null, f.name));
+      if (f.role) d.appendChild(el("p", "role", f.role));
+      d.appendChild(el("p", "area", f.area));
       a.appendChild(d);
       fac.appendChild(a);
     });
   }
 
+  // One tile per member: photo, name, then the group they belong to
   const mem = document.getElementById("members");
   if (mem) {
     MEMBERS.forEach(function (g) {
-      if (!g.people.length) return;
-      const box = el("div", "group g-" + g.key);
-      box.appendChild(el("h3", "sub", g.title));
-      const ul = el("ul", "roster member-list");
       g.people.forEach(function (p) {
         const li = el("li", "member");
-        li.appendChild(avatar("member-photo", p[3], initialsOf(p[0])));
-        const text = el("span", "member-text");
-        if (p[1]) {
-          const a = el("a", null, p[0]);
-          a.href = p[1];
-          text.appendChild(a);
-        } else {
-          text.appendChild(document.createTextNode(p[0]));
-        }
-        if (p[2]) text.appendChild(el("small", null, p[2]));
-        li.appendChild(text);
-        ul.appendChild(li);
+        const top = el(p[1] ? "a" : "div", "member-top");
+        if (p[1]) top.href = p[1];
+        top.appendChild(avatar("photo", p[3], initialsOf(p[0])));
+        top.appendChild(el("span", "name", p[0]));
+        li.appendChild(top);
+        li.appendChild(el("span", "group", g.title));
+        if (p[2]) li.appendChild(el("small", null, p[2]));
+        mem.appendChild(li);
       });
-      box.appendChild(ul);
-      mem.appendChild(box);
     });
   }
 })();

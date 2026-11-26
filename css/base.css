@@ -81,7 +81,12 @@ body {
   color: var(--ink);
   font: 400 1.0625rem/1.65 var(--body);
   -webkit-font-smoothing: antialiased;
+  /* fill the window, so the footer stays at the bottom on short pages */
+  display: flex; flex-direction: column;
+  min-height: 100vh; min-height: 100dvh;
 }
+body > main { flex: 1 0 auto; }
+body > .footer { flex-shrink: 0; }
 
 ::selection { background: var(--accent); color: var(--on-accent); }
 

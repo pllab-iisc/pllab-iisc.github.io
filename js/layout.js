@@ -71,9 +71,9 @@
 
   /* ---------- Header and footer ---------- */
   const NAV = [
-    ["courses",      "Courses",      root + "courses.html"],
+    ["people",       "People",       root + "people.html"],
     ["publications", "Publications", root + "publications.html"],
-    ["people",       "People",       home + "#people"]
+    ["courses",      "Courses",      root + "courses.html"]
   ];
 
   const nav = NAV.map(function (n) {

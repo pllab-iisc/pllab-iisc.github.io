@@ -1,13 +1,16 @@
-.tabs { display: flex; gap: 0.25rem; margin: 0 0 2.25rem; border-bottom: 1px solid var(--rule); }
+.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 2.25rem; }
 .tabs button {
-  font: 600 1.1rem var(--mono);
+  display: inline-flex; align-items: baseline; gap: 0.5rem;
+  font: 500 1rem var(--mono);
   color: var(--muted);
-  background: none; border: 0;
-  padding: 0.65rem 1rem;
-  margin-bottom: -1px;
+  background: none;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  padding: 0.4rem 0.8rem;
   cursor: pointer;
 }
-.tabs button:hover { color: var(--ink); }
-.tabs button[aria-selected="true"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
-.by-topic > .sub:first-child { margin-top: 0; }
-.by-topic .papers li:first-child { padding-top: 0; }
+.tabs button:hover { color: var(--ink); border-color: var(--muted); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--accent); background: var(--accent-soft); }
+.tabs .count { color: var(--faint); font-size: 0.9rem; }
+.tabs button[aria-selected="true"] .count { color: var(--accent); }
+#by-topic .papers li:first-child { padding-top: 0; }
