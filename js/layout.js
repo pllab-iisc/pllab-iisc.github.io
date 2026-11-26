@@ -43,7 +43,7 @@
     "    <address>" +
     "      Programming Languages Lab<br>" +
     "      Department of Computer Science and Automation<br>" +
-    "      Indian Institute of Science, Bengaluru 560 012" +
+    "      Indian Institute of Science, Bangalore 560 012" +
     "    </address>" +
     "  </div>" +
     '  <div class="footer-links">' +
