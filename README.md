@@ -13,22 +13,26 @@ publications.html     All publications, by year or by topic
 people.html           Faculty and current members
 alumni.html           Former students
 css/
-  base.css            Shared by every page: colours, fonts, header, headings, name and paper lists, footer
-  home.css            Home page only: hero, news, research, joining
+  base.css            Shared by every page: colours, fonts, header, hero, headings, name and paper lists, footer
+  home.css            Home page only: the hero's cursor and lattice, news, research, joining
   courses.css         Course cards (home page and courses page)
   people.css          Faculty cards and member lists (home page and people page)
   publications.css    Year / topic tabs
   alumni.css          Alumni layout
-events/               Event pages
+  event.css           Shared by every event page: event details, programme, participant list
+events/               One page per event, each with its own programme file:
+  iiitb-iisc-meetup-2026.html   IIITB - IISc Meetup, 28 November 2026
+  iiitb-iisc-meetup-2026.js     Programme list for the above
 js/
   layout.js           Header (nav) and footer for every page
+  event.js            Shared by every event page: draws the programme
   people.js           Faculty and current members
   courses.js          Courses and their offerings
   pubs.js             Publications
   alumni.js           Former students
 images/
   favicon.ico, favicon-32.png, favicon-48.png, apple-touch-icon.png   Tab and home-screen icons
-  logo-mark-light.png, logo-mark-dark.png   Single-colour logo marks for the header and footer
+  logo-mark-light.png Single-colour logo mark for the header and footer (darkened in the light theme)
   logo.png            Full logo, used as the link-preview image
   csa-logo.png, iisc-logo.png   Logos in the footer
 .nojekyll             Tells GitHub Pages to serve the files as they are
@@ -70,6 +74,25 @@ Add a line to `PUBS`, at the top of its year:
 [2026, "VER", "Paper Title", "Author One, Author Two", "Venue 2026", "https://link-to-pdf-or-doi"],
 ```
 The second field is the topic, used by the "By topic" tab. It must be one of the keys in `TOPICS` (`SA`, `VER`, `SYN`, `LOG`, `SEC`, `SE`, `OTH`). The home page shows the 10 most recent automatically. Links ending in `.pdf` show as "PDF", others as "Link".
+
+### Event pages (`events/`)
+Each event has two files in `events/` with the same name: the page (`.html`) and its programme (`.js`). They share `css/event.css` and `js/event.js`, so a new event needs no new CSS or JavaScript.
+
+To add an event:
+- Copy an existing event's `.html` and `.js` into `events/` and rename both, for example `workshop-2027.html` and `workshop-2027.js`.
+- In the new `.html`, point the programme script at the new file: `<script src="workshop-2027.js" defer></script>` (keep it before `../js/event.js`).
+- Edit the `<title>` and description, the event name in the header and hero, the Local info details and the participant list.
+- Replace the entries in `PROGRAMME` in the new `.js`.
+- Add a News item on the home page linking to `events/workshop-2027.html`.
+
+`PROGRAMME` is read top to bottom. Each entry is one of:
+```js
+{ session: "Theme", chair: "Name" },                 // starts a session; leave chair "" if not decided
+{ time: "10:00-10:20", kind: "Short talk",           // a talk
+  title: "...", speakers: "Name, Name", abstract: "..." },
+{ time: "11:05-11:15", pause: "Break" },             // a break, lunch, tea
+```
+Leave `title` as `""` to show "Title to be announced", and `abstract` as `""` if there is none.
 
 ### Header, nav and footer (`js/layout.js`)
 Edit the nav links in `NAV`, and the address and footer links in `FOOTER`. The change applies to every page.

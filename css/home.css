@@ -1,34 +1,5 @@
-.hero {
-  position: relative;
-  overflow: hidden;
-  color: var(--ink);
-  background: var(--paper);
-  border-bottom: 1px solid var(--rule);
-}
-/* faint dot grid, like graph paper */
-.hero::before {
-  content: "";
-  position: absolute; inset: 0;
-  background-image: radial-gradient(var(--dots) 1px, transparent 1.2px);
-  background-size: 24px 24px;
-  pointer-events: none;
-}
-.hero-inner {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 3rem;
-  align-items: center;
-  padding-top: 6rem;
-  padding-bottom: 6rem;
-}
-.hero h1 {
-  font: 700 clamp(2.75rem, 6.2vw, 4.75rem)/1.02 var(--mono);
-  letter-spacing: -0.01em;
-  margin: 0 0 1.75rem;
-  color: var(--ink);
-}
-/* underscore cursor after the lab name: blinks a few times, then stays */
+/* The hero's layout is shared with event pages and lives in base.css. */
+
 .hero h1::after {
   content: "";
   display: inline-block;
@@ -42,7 +13,6 @@
 }
 @keyframes blink { 50% { opacity: 0; } }
 
-.lede { font-size: 1.25rem; line-height: 1.55; max-width: 36ch; margin: 0 0 1.75rem; color: var(--ink); }
 .affil { display: flex; align-items: center; gap: 0.85rem; color: var(--muted); margin: 0; font: 400 1.05rem/1.45 var(--mono); }
 
 /* ---------- Lattice (hero figure) ---------- */
@@ -74,7 +44,6 @@
 @keyframes fade { to { opacity: 1; } }
 
 @media (max-width: 52rem) {
-  .hero-inner { grid-template-columns: 1fr; padding-top: 3.5rem; padding-bottom: 3.5rem; gap: 2.5rem; }
   .lattice { max-width: 26rem; }
 }
 

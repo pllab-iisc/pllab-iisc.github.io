@@ -7,9 +7,6 @@
   const onHome = page === "home";
   const home = onHome ? "" : root + "index.html";
 
-  /* ---------- Light / dark theme ----------
-     The site follows the visitor's system or browser setting. Once they use the button,
-     their choice is kept in localStorage and set as data-theme on <html>. */
   const docEl = document.documentElement;
   const KEY = "theme";
   const systemLight = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
