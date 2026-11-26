@@ -28,7 +28,8 @@ js/
   alumni.js           Former students
 images/
   favicon.ico, favicon-32.png, favicon-48.png, apple-touch-icon.png   Tab and home-screen icons
-  logo-mark.png       Lab logo mark, used in the header and footer
+  logo-mark.png       Lab logo mark in colour
+  logo-mark-light.png, logo-mark-dark.png   Single-colour logo marks for the header and footer
   logo.png            Full logo, used as the link-preview image
   csa-logo.png, iisc-logo.png   Logos in the footer
 .nojekyll             Tells GitHub Pages to serve the files as they are
