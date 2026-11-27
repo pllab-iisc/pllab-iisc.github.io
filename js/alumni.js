@@ -88,13 +88,6 @@
     return a[0].localeCompare(b[0]);
   }
 
-  function el(tag, cls, text) {
-    const e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
-  }
-
   const box = document.getElementById("alumni-list");
   if (!box) return;
 

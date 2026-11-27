@@ -1,3 +1,12 @@
+// Small DOM helper, global so the page scripts (people.js, alumni.js, courses.js, pubs.js) can use it.
+// Those scripts load with "defer", so they always run after this file.
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
 (function () {
   "use strict";
 
@@ -71,7 +80,7 @@
 
   /* ---------- Header and footer ---------- */
   const NAV = [
-    ["home",       "Home",         root + "index.html"],
+    ["home",         "Home",         root + "index.html"],
     ["people",       "People",       root + "people.html"],
     ["publications", "Publications", root + "publications.html"],
     ["courses",      "Courses",      root + "courses.html"]

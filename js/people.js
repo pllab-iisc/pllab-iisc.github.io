@@ -5,17 +5,13 @@
 
   const FACULTY = [
     {
-      initials: "DD",
       name: "Prof. Deepak D'Souza",
-      role: "",
       url: "https://www.csa.iisc.ac.in/~deepakd/",
       area: "Program verification, static analysis, model checking, and models and logics for real-time systems.",
       photo: "deepak_dsouza.jpg"
     },
     {
-      initials: "KVR",
       name: "Prof. Komondoor V. Raghavan",
-      role: "",
       url: "https://www.csa.iisc.ac.in/~raghavan/",
       area: "Distributed systems, Programming languages, program analysis and software engineering, with a focus on tools that help programmers understand, verify and transform programs.",
       photo: "raghavan_komondoor.jpg"
@@ -24,17 +20,17 @@
 
   // Each member: [name, personal page, note, photo]
   const MEMBERS = [
-    { key: "phd", title: "PhD", people: [
+    { title: "PhD", people: [
       ["Sajiv Kumar J. S.", "https://www.csa.iisc.ac.in/people/sajiv-kumar-j-s/", "", ""],
       ["Raseek C", "https://gecskp.ac.in/faculty/20/raseek-c", "", "raseek_c.jpg"],
       ["Alvin George", "", "", ""],
       ["Abhishek Uppar", "https://www.linkedin.com/in/abhishek-u-34159535/", "", "abhishek_uppar.jpeg"],
       ["Alan Jojo", "https://alanjojo.gitlab.io/", "", "alan_jojo.jpg"]
     ]},
-    { key: "mtr", title: "M.Tech (Research)", people: [
+    { title: "M.Tech (Research)", people: [
       ["Vikrant Singh Jaryal", "https://www.csa.iisc.ac.in/people/vikrant-singh-jaryal/", "", "vikrant_jaryal.jpg"]
     ]},
-    { key: "mtech", title: "M.Tech", people: [
+    { title: "M.Tech", people: [
       ["Rahul Jose", "https://www.csa.iisc.ac.in/people/rahul-jose/", "", "rahul_jose.jpeg"],
       ["Melchizedek T.P.", "https://melchizedektp.github.io/", "", "melchizedek_tp.jpg"],
       ["T Namratha", "https://www.csa.iisc.ac.in/people/t-namratha/", "", "t_namratha.jpg"],
@@ -43,24 +39,17 @@
       ["Aditya Namdev Dhodade", "https://www.csa.iisc.ac.in/people/aditya-namdev-dhodade/", "", "aditya_dhodade.jpeg"],
       ["Adityakumar Panchal", "https://www.csa.iisc.ac.in/people/adityakumar-panchal/", "", "adityakumar_panchal.jpg"]
     ]},
-    { key: "btech", title: "B.Tech", people: [
+    { title: "B.Tech", people: [
       ["Naman Mishra", "", "", ""],
       ["Omar Muhammad", "https://www.linkedin.com/in/omar-muhammad-72631b231/", "", "omar_muhammad.jpg"],
       ["Ayush Priyadarshi", "", "", ""]
     ]},
-    { key: "ra", title: "Research Assistant", people: [
+    { title: "Research Assistant", people: [
       ["Amrit Mahendra Joseph", "", "", ""]
     ]}
   ];
 
   const root = document.body.dataset.root || "";
-
-  function el(tag, cls, text) {
-    const e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
-  }
 
   // First letters of the first and last words: "Alan Jojo" -> "AJ", "Melchizedek T.P." -> "MT"
   function initialsOf(name) {
@@ -97,10 +86,9 @@
     FACULTY.forEach(function (f) {
       const a = el("a", "person");
       a.href = f.url;
-      a.appendChild(avatar("photo", f.photo, f.initials || initialsOf(f.name)));
+      a.appendChild(avatar("photo", f.photo, initialsOf(f.name)));
       const d = el("div");
       d.appendChild(el("h3", null, f.name));
-      if (f.role) d.appendChild(el("p", "role", f.role));
       d.appendChild(el("p", "area", f.area));
       a.appendChild(d);
       fac.appendChild(a);

@@ -12,17 +12,17 @@ courses.html          All courses with past offerings
 publications.html     All publications, or one topic at a time
 people.html           Faculty, current members and alumni
 css/
-  base.css            Shared by every page: colours, fonts, header, hero, headings, name and paper lists, footer
-  home.css            Home page only: the hero's cursor and lattice, news, research, joining
+  base.css            Shared by every page: colours, fonts, header, hero, headings, name lists, footer
+  home.css            Home page only: the hero's cursor, page buttons and lattice, news, research, joining
   courses.css         Course cards
   people.css          People page: faculty cards, member photos, alumni list
-  publications.css    Year / topic tabs
+  publications.css    Year / topic tabs and the paper list
   event.css           Shared by every event page: event details, programme, participant list
 events/               One page per event, each with its own programme file:
   iiitb-iisc-meetup-2026.html   IIITB - IISc Meetup, 28 November 2026
   iiitb-iisc-meetup-2026.js     Programme list for the above
 js/
-  layout.js           Header (nav) and footer for every page
+  layout.js           Header (nav) and footer for every page, and the el() helper the other scripts use
   event.js            Shared by every event page: draws the programme
   people.js           Faculty and current members
   courses.js          Courses and their offerings
@@ -49,7 +49,7 @@ Add a line to the right group in `MEMBERS`. Keep each list in order of joining.
 ```js
 ["Name", "https://personal-site.example", "Optional note, e.g. co-advisor", "photo.jpg"],
 ```
-Groups are `phd`, `mtr` (M.Tech Research), `mtech`, `btech` (B.Tech ISP / project students) and `ra` (Research Assistant). Faculty are in `FACULTY` at the top of the same file.
+Groups are PhD, M.Tech (Research), M.Tech, B.Tech (ISP / project students) and Research Assistant; the `title` of each group is shown under every member's name. Faculty are in `FACULTY` at the top of the same file.
 
 ### Photos of current members
 Put the photo in `images/people/` and write its file name as the last item of the person's line in `js/people.js` (or in `photo` for faculty):

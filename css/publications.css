@@ -13,4 +13,21 @@
 .tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--accent); background: var(--accent-soft); }
 .tabs .count { color: var(--faint); font-size: 0.9rem; }
 .tabs button[aria-selected="true"] .count { color: var(--accent); }
-#by-topic .papers li:first-child { padding-top: 0; }
+
+.papers { margin: 0; padding: 0; list-style: none; max-width: 52rem; }
+.papers li {
+  display: grid; grid-template-columns: 4.5rem 1fr; gap: 1.25rem;
+  padding: 1.3rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.papers li:first-child { padding-top: 0; }
+.papers .year {
+  font: 600 1.15rem var(--mono);
+  color: var(--accent);
+  padding-top: 0.05rem;
+}
+.papers cite { display: block; font: 600 1.06rem/1.4 var(--body); font-style: normal; margin-bottom: 0.35rem; }
+.papers .authors, .papers .venue { display: block; color: var(--muted); font-size: 0.98rem; }
+.papers .venue { font-family: var(--mono); font-size: 1.02rem; }
+.papers .venue a { margin-left: 0.5rem; font-weight: 600; }
+@media (max-width: 30rem) { .papers li { grid-template-columns: 1fr; gap: 0.2rem; } .papers .year:empty { display: none; } }

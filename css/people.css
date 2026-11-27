@@ -34,12 +34,12 @@ a.person:hover { border-color: var(--accent); }
 a.person:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .person h3 { font: 600 1.35rem/1.25 var(--head); margin: 0.1rem 0 0.75rem; transition: color 0.15s ease; }
 a.person:hover h3 { color: var(--accent); }
-.person .role { margin: -0.4rem 0 0.75rem; color: var(--accent); font: 600 1rem var(--mono); }
 .person .area { margin: 0; color: var(--muted); }
 @media (max-width: 56rem) { .faculty { grid-template-columns: 1fr; max-width: 40rem; } }
 @media (max-width: 36rem) {
-  .person { grid-template-columns: 1fr; gap: 1rem; padding: 1.1rem; }
+  .person { grid-template-columns: 1fr; gap: 1rem; padding: 1.1rem; justify-items: center; }
   .person .photo { width: max(12rem, 55%); max-width: 100%; }
+  .person h3 { text-align: center; }
 }
 
 /* ---------- Students and staff ---------- */
