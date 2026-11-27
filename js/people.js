@@ -49,7 +49,7 @@
       ["Ayush Priyadarshi", "", "", ""]
     ]},
     { key: "ra", title: "Research Assistant", people: [
-      ["Amrit Mahendra Joseph", "https://www.linkedin.com/in/amritmj/", "", ""]
+      ["Amrit Mahendra Joseph", "", "", ""]
     ]}
   ];
 
