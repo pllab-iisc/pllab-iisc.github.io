@@ -100,6 +100,8 @@ To add an event:
 ```
 Leave `chair` as `""` if not decided, `title` as `""` to show "Title to be announced", and `abstract` as `""` if there is none.
 
+On the day, add `actual: "10:05-10:40"` to a talk or break to show the time it really took (in grey, under the scheduled time), and `cancelled: true` to show "Talk cancelled" in its place (the title and speakers are then hidden).
+
 ### Header, nav and footer (`js/layout.js`)
 Edit the nav links in `NAV`, and the address and footer links in `FOOTER`. The change applies to every page.
 

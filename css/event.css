@@ -31,6 +31,11 @@
 .time { font: 600 1.05rem/1.5 var(--mono); color: var(--accent); white-space: nowrap; }
 
 .slot { padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+.when { margin: 0; display: flex; flex-direction: column; }
+.actual { font: 500 0.95rem/1.5 var(--mono); color: var(--faint); white-space: nowrap; }
+
+.slot.cancelled .time { text-decoration: line-through; color: var(--faint); }
+.cancelled-note { margin: 0; color: var(--muted); font: 500 1.05rem/1.5 var(--mono); }
 .talk-title { font: 600 1.06rem/1.4 var(--body); margin: 0 0 0.3rem; }
 .talk-title.tba { color: var(--muted); font-style: italic; font-weight: 400; }
 .talk-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; color: var(--muted); font-size: 0.98rem; }
@@ -62,6 +67,7 @@ details p { margin: 0.5rem 0 0.25rem; max-width: var(--measure); color: var(--in
 
 @media (max-width: 34rem) {
   .slot, .pause { grid-template-columns: 1fr; gap: 0.15rem; }
+  .when { flex-direction: row; flex-wrap: wrap; gap: 0 0.75rem; }
 }
 
 /* ---------- Participants ---------- */
