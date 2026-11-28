@@ -10,7 +10,7 @@ const PROGRAMME = [
     speakers: "Shubham",
     abstract: "Distributed cloud-native applications fail due to complex interactions between concurrent components that touch multiple typed entities at once (orders, payments, containers), making it difficult to diagnose issues like deadlocks, stalled workflows, and double payments by just analyzing a single component. We ask if a process model can be discovered from such systems' event logs, instead of manually designing the model, and if it can be formally verified for behavioural correctness with defects traced back to the concrete objects at fault. We propose a framework that discovers object-centric Petri nets (OCPNs) from OCEL 2.0 logs, repairs known unsoundness patterns introduced during discovery, and unfolds the result into two Place/Transition nets that let an off-the-shelf model checker verify soundness, mutual exclusion, resource-leak freedom, and analyst-authored domain properties. Counterexamples are lifted back to concrete OCEL events and the specific named objects at fault, making the detected violations actionable for developers. For example, we detected exactly 188 payment objects from an existing Procure-to-Pay (p2p) log of an Enterprise Resource Planning (ERP) solution where some error was leading to the same invoice being paid multiple times. We also report the limits of our framework, by splitting the behavioural properties between the ones that survive the discovery process and those that get erased." },
 
-  { time: "11:00-11:15", actual: "11:15-11:30", pause: "Break" },
+  { time: "11:00-11:15", actual: "11:15-11:30", pause: "Tea break" },
 
   { session: "Pointer Analysis", chair: "Abhishek Uppar" },
   { time: "11:15-11:30", actual: "11:30-11:47", kind: "Short talk",
@@ -39,46 +39,50 @@ const PROGRAMME = [
     title: "Chunk-Aware Data Debloating for Scientific Applications (Extension of the Kondo Framework)",
     speakers: "Aditya Namdev Dhodade",
     abstract: "Scientific application often uses large datasets but accesses only subset of that data. Kondo addresses this by guided fuzzing but its original implementation is not compatible with programs from the scientific benchmark. We extend the kondo with HDF5-aware runtime access tracing mechanism which removes the limitation of original kondo. Using Strace, system calls and chunk mapping, we identifies accessed data chunks from HDF5 files and integrates them into existing pipeline. We are trying to evaluate this on four scientific benchmark: Kelp forest projection, kriging based ozone interpolation, POMD-PF and Tree mortality." },
-  { time: "12:45-13:00", kind: "Short talk",
+
+  { time: "13:00-14:00", actual: "13:15-14:00", pause: "Lunch" },
+
+  { time: "12:45-13:00", actual: "14:03-14:20", kind: "Short talk",
     title: "Property-Based Verification of Concurrent Spring-Based Web Applications",
     speakers: "Vivek Kumar",
     abstract: "This research focuses on verifying concurrent Spring-based web applications to detect concurrency bugs caused by simultaneous user requests. It uses Java Pathfinder (JPF) to explore different execution interleavings, dependency graphs to identify conflicts, and application-specific properties to distinguish genuine bugs from harmless non-serializable executions, thereby reducing false positives and improving application reliability." },
 
-  { time: "13:00-14:00", pause: "Lunch" },
-
-  { session: "Advancements in Runtime Enforcement", chair: "" },
-  { time: "14:00-14:30", kind: "Talk",
+  { session: "Advancements in Runtime Enforcement", chair: "Alvin George" },
+  { time: "14:00-14:30", actual: "14:22-14:53", kind: "Talk",
     title: "Talk - Advancements in Runtime Enforcement",
-    speakers: "Soumya",
+    speakers: "Dr. Saumya Shankar",
     abstract: "" },
 
   { session: "Temporal logic verification", chair: "Stanly Samuel" },
-  { time: "14:30-15:00", kind: "Regular talk",
+  { time: "14:30-15:00", actual: "14:54-15:25", kind: "Regular talk",
     title: "LLM-Assisted Conversion of Natural Language Specifications to LTL using Learning Methods",
     speakers: "Amrit Mahendra Joseph, Melchizedek T.P.",
     abstract: "" },
-  { time: "15:00-15:25", kind: "Regular talk",
+
+  { time: "", actual: "15:25-15:35", pause: "Tea break" },
+
+    { time: "15:00-15:25", actual: "", kind: "Regular talk",
     title: "RecCEGAR: Verifying Temporal Properties of Infinite-State Systems",
     speakers: "Alvin George",
     abstract: "We present a CEGAR based method for verifying temporal properties of infinite state systems, using a novel validation and refinement algorithms based on the notion of recurrent sets." },
-  { time: "15:25-15:50", kind: "Regular talk",
+  { time: "15:25-15:50", actual: "", kind: "Regular talk",
     title: "Verifying Signal Temporal Logic Properties of Sampling Controllers",
     speakers: "Abhishek Uppar",
     abstract: "" },
 
   { session: "Analysis of UI software", chair: "Shubham" },
-  { time: "15:50-16:05", kind: "Short talk",
+  { time: "15:50-16:05", actual: "", kind: "Short talk",
     title: "Usability Analysis of User Interfaces Through Keyboard Navigation",
     speakers: "Pratheek P",
     abstract: "" },
-  { time: "16:05-16:25", kind: "Short talk",
+  { time: "16:05-16:25", actual: "", kind: "Short talk",
     title: "Static Analysis and Safety Verification of HMI Screens",
     speakers: "Rahul Jose, Vikrant Singh Jaryal",
     abstract: "We present an end-to-end static analysis pipeline that bridges proprietary SCADA scripts with mature Java program analysis frameworks. First, we introduce a custom C++ transpiler built with ANTLR4 that parses SCIL syntax—including control flow structures, loops, conditional branching, and complex data types like vectors and lists—and translates it into semantically equivalent Java code. Next, we convert the Java code into an Intermediate Representation (IR) tailored for static analysis and then use for verification of the HMI screens." },
-  { time: "16:25-16:40", kind: "Short talk",
+  { time: "16:25-16:40", actual: "", kind: "Short talk",
     title: "Recovering Entry Points for Static Analysis of Industrial Scripts from Undocumented Dialog Files",
     speakers: "Ancita Lewis",
     abstract: "This talk presents early work on recovering executable scripts from proprietary SCADA dialog files when vendor tooling is unavailable, as the front end of a larger static analysis pipeline. First, we introduce a byte-level extractor that locates UTF-16 scripts among undocumented binary records and groups them by position into script bodies. Next, we address the harder problem of linking each recovered script to the invocation that triggers it, such as a button press or an initialisation event, using only evidence found in the files themselves. The recovered and linked scripts then feed a transpiler that translates them to Java and an intermediate representation for static analysis. Because the target systems are air-gapped, a self-hosted LLM provides short plain-language summaries of each script. We close with the open problems of validating script contents and invocation links without ground truth." },
 
-  { time: "17:00", pause: "High Tea" },
+  { time: "17:00", actual: "", pause: "High Tea" },
 ];
