@@ -102,6 +102,8 @@ Leave `chair` as `""` if not decided, `title` as `""` to show "Title to be annou
 
 On the day, add `actual: "10:05-10:40"` to a talk or break to show the time it really took (in grey, under the scheduled time), and `cancelled: true` to show "Talk cancelled" in its place (the title and speakers are then hidden).
 
+To add photos, put them in `images/events/<event-name>/` and list them in `PHOTOS` at the end of the event's `.js` file, in the order they should appear: `{ file: "photo-5.jpg" }`. Resize photos to about 1600 px on the long side first; the same file is used for the thumbnail and the full-screen view. They appear in one row just below the hero (scrollable sideways when there are more than fit); with no photos listed, the Photos section and its header link stay hidden.
+
 ### Header, nav and footer (`js/layout.js`)
 Edit the nav links in `NAV`, and the address and footer links in `FOOTER`. The change applies to every page.
 

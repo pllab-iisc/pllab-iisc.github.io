@@ -61,17 +61,17 @@ const PROGRAMME = [
 
   { time: "", actual: "15:25-15:35", pause: "Tea break" },
 
-    { time: "15:00-15:25", actual: "", kind: "Regular talk",
+  { time: "15:00-15:25", actual: "15:37-16:02", kind: "Regular talk",
     title: "RecCEGAR: Verifying Temporal Properties of Infinite-State Systems",
     speakers: "Alvin George",
     abstract: "We present a CEGAR based method for verifying temporal properties of infinite state systems, using a novel validation and refinement algorithms based on the notion of recurrent sets." },
-  { time: "15:25-15:50", actual: "", kind: "Regular talk",
+  { time: "15:25-15:50", actual: "16:05-16:31", kind: "Regular talk",
     title: "Verifying Signal Temporal Logic Properties of Sampling Controllers",
     speakers: "Abhishek Uppar",
     abstract: "" },
 
   { session: "Analysis of UI software", chair: "Shubham" },
-  { time: "15:50-16:05", actual: "", kind: "Short talk",
+  { time: "15:50-16:05", actual: "16:32-", kind: "Short talk",
     title: "Usability Analysis of User Interfaces Through Keyboard Navigation",
     speakers: "Pratheek P",
     abstract: "" },
@@ -85,4 +85,13 @@ const PROGRAMME = [
     abstract: "This talk presents early work on recovering executable scripts from proprietary SCADA dialog files when vendor tooling is unavailable, as the front end of a larger static analysis pipeline. First, we introduce a byte-level extractor that locates UTF-16 scripts among undocumented binary records and groups them by position into script bodies. Next, we address the harder problem of linking each recovered script to the invocation that triggers it, such as a button press or an initialisation event, using only evidence found in the files themselves. The recovered and linked scripts then feed a transpiler that translates them to Java and an intermediate representation for static analysis. Because the target systems are air-gapped, a self-hosted LLM provides short plain-language summaries of each script. We close with the open problems of validating script contents and invocation links without ground truth." },
 
   { time: "17:00", actual: "", pause: "High Tea" },
+];
+
+// Photos: Shown in this order
+const PHOTO_DIR = "../images/events/iiitb-iisc-meetup-2026/";
+const PHOTOS = [
+  { file: "photo-1.jpg" },
+  { file: "photo-2.jpg" },
+  { file: "photo-3.jpg" },
+  { file: "photo-4.jpg" },
 ];
