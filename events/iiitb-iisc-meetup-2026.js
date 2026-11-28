@@ -71,20 +71,20 @@ const PROGRAMME = [
     abstract: "" },
 
   { session: "Analysis of UI software", chair: "Shubham" },
-  { time: "15:50-16:05", actual: "16:32-", kind: "Short talk",
+  { time: "15:50-16:05", actual: "16:32-16:46", kind: "Short talk",
     title: "Usability Analysis of User Interfaces Through Keyboard Navigation",
     speakers: "Pratheek P",
     abstract: "" },
-  { time: "16:05-16:25", actual: "", kind: "Short talk",
+  { time: "16:05-16:25", actual: "16:46-17:02", kind: "Short talk",
     title: "Static Analysis and Safety Verification of HMI Screens",
     speakers: "Rahul Jose, Vikrant Singh Jaryal",
     abstract: "We present an end-to-end static analysis pipeline that bridges proprietary SCADA scripts with mature Java program analysis frameworks. First, we introduce a custom C++ transpiler built with ANTLR4 that parses SCIL syntax—including control flow structures, loops, conditional branching, and complex data types like vectors and lists—and translates it into semantically equivalent Java code. Next, we convert the Java code into an Intermediate Representation (IR) tailored for static analysis and then use for verification of the HMI screens." },
-  { time: "16:25-16:40", actual: "", kind: "Short talk",
+  { time: "16:25-16:40", actual: "17:03-17:20", kind: "Short talk",
     title: "Recovering Entry Points for Static Analysis of Industrial Scripts from Undocumented Dialog Files",
     speakers: "Ancita Lewis",
     abstract: "This talk presents early work on recovering executable scripts from proprietary SCADA dialog files when vendor tooling is unavailable, as the front end of a larger static analysis pipeline. First, we introduce a byte-level extractor that locates UTF-16 scripts among undocumented binary records and groups them by position into script bodies. Next, we address the harder problem of linking each recovered script to the invocation that triggers it, such as a button press or an initialisation event, using only evidence found in the files themselves. The recovered and linked scripts then feed a transpiler that translates them to Java and an intermediate representation for static analysis. Because the target systems are air-gapped, a self-hosted LLM provides short plain-language summaries of each script. We close with the open problems of validating script contents and invocation links without ground truth." },
 
-  { time: "17:00", actual: "", pause: "High Tea" },
+  { time: "17:00", actual: "17:25", pause: "High Tea" },
 ];
 
 // Photos: Shown in this order
@@ -94,4 +94,6 @@ const PHOTOS = [
   { file: "photo-2.jpg" },
   { file: "photo-3.jpg" },
   { file: "photo-4.jpg" },
+  { file: "photo-5.jpg" },
+  { file: "photo-6.jpg" },
 ];

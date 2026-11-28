@@ -41,7 +41,7 @@
     ]},
     { title: "B.Tech", people: [
       ["Naman Mishra", "", "", ""],
-      ["Omar Muhammad", "https://www.linkedin.com/in/omar-muhammad-72631b231/", "", "omar_muhammad.jpg"],
+      ["Omar Muhammad", "https://www.linkedin.com/in/omar-muhammad-72631b231/", "", "omar_muhammad.jpeg"],
       ["Ayush Priyadarshi", "", "", ""]
     ]},
     { title: "Research Assistant", people: [

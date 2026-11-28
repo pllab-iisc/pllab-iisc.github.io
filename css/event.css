@@ -68,6 +68,8 @@ details p { margin: 0.5rem 0 0.25rem; max-width: var(--measure); color: var(--in
 @media (max-width: 34rem) {
   .slot, .pause { grid-template-columns: 1fr; gap: 0.15rem; }
   .when { flex-direction: row; flex-wrap: wrap; gap: 0 0.75rem; }
+  .actual::before { content: "("; }
+  .actual::after { content: ")"; }
 }
 
 /* ---------- Participants ---------- */
