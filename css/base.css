@@ -71,6 +71,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; background: var(--paper); }
+/* Large screens: everything grows a little past 1440px wide (16px there, 19px at 2560px), since these
+   screens are read from further away. Phones, tablets and laptops keep 16px. */
+html { font-size: clamp(100%, 0.268vw + 0.759rem, 118.75%); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 /* the header is two rows tall on phones */
 @media (max-width: 40rem) { html { scroll-padding-top: 7rem; } }
@@ -96,7 +99,10 @@ a:hover { text-decoration-thickness: 2px; }
 
 h1, h2, h3, h4, h5 { font-family: var(--head); color: var(--ink); }
 
-.wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.5rem; }
+/* 70rem up to about 1270px wide, then the column grows with the window, up to 84rem */
+.wrap { max-width: max(70rem, min(84rem, 88vw)); margin: 0 auto; padding: 0 1.5rem; }
+/* Wide-screen layouts (two-column news, sidebar on Publications, ...) start at 90rem (1440px);
+   each page's stylesheet has them in a "@media (min-width: 90rem)" block at the end. */
 @media (max-width: 40rem) { .wrap { padding: 0 1rem; } }
 
 /* ---------- Buttons ---------- */

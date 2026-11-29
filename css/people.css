@@ -78,3 +78,11 @@ a.member-top:focus-visible .photo { outline: 2px solid var(--accent); outline-of
 .roster.cols { columns: 2 18rem; column-gap: 3rem; }
 .roster.cols li { break-inside: avoid; }
 @media (max-width: 36rem) { .alumni { grid-template-columns: 1fr; } }
+
+/* ---------- Wide screens (1440px and up) ---------- */
+@media (min-width: 90rem) {
+  /* Alumni in one row: PhD | M.Sc (Engg) / M.Tech (Research) | M.Tech / M.E. over two columns */
+  .alumni { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .alumni .wide { grid-column: span 2; }
+  .roster.cols { columns: 2; }
+}

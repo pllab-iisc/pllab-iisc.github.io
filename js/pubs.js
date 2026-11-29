@@ -219,8 +219,12 @@
     tabs.forEach(function (t, i) {
       t.addEventListener("click", function () { select(t, false); });
       t.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-          const step = e.key === "ArrowRight" ? 1 : -1;
+        // the tabs are a row, or a column on wide screens (where up/down also move between them)
+        const vertical = getComputedStyle(tabBar).flexDirection === "column";
+        const forward = e.key === "ArrowRight" || (vertical && e.key === "ArrowDown");
+        const back = e.key === "ArrowLeft" || (vertical && e.key === "ArrowUp");
+        if (forward || back) {
+          const step = forward ? 1 : -1;
           select(tabs[(i + step + tabs.length) % tabs.length], true);
           e.preventDefault();
         }

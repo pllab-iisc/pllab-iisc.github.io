@@ -1,4 +1,4 @@
-/* Shared by every event page in events/: event details, programme and participant list. */
+/* Shared by every event page in events/: event details, programme and participant list. Photos are in photos.css. */
 
 /* ---------- Event facts ---------- */
 .facts { margin: 0; max-width: 52rem; border-top: 1px solid var(--rule); }
@@ -31,6 +31,7 @@
 .time { font: 600 1.05rem/1.5 var(--mono); color: var(--accent); white-space: nowrap; }
 
 .slot { padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+.slot.untimed { grid-template-columns: 1fr; } /* no time given, e.g. Open Day 2024 */
 .when { margin: 0; display: flex; flex-direction: column; }
 .actual { font: 500 0.95rem/1.5 var(--mono); color: var(--ink); white-space: nowrap; }
 
@@ -78,78 +79,21 @@ details p { margin: 0.5rem 0 0.25rem; max-width: var(--measure); color: var(--in
 @media (max-width: 52rem) { .participant-list { columns: 2; } }
 @media (max-width: 30rem) { .participant-list { columns: 1; } }
 
-.photos.block { padding: 3rem 0; }
-.photo-strip {
-  list-style: none; margin: 0; padding: 0 0 0.75rem;
-  display: flex; gap: 1rem;
-  overflow-x: auto; scroll-snap-type: x proximity;
-  scrollbar-width: thin; scrollbar-color: var(--rule-strong) transparent;
+/* ---------- Wide screens (1440px and up) ---------- */
+@media (min-width: 90rem) {
+  /* the hero has no figure here, so its text takes the full width and the title stays on one line */
+  .hero-inner { grid-template-columns: minmax(0, 1fr); }
+  .hero .lede { max-width: 60ch; }
+  /* the programme reads like a timetable: time | title | presenters */
+  .programme { max-width: 76rem; }
+  .slot > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); column-gap: 2.5rem; align-items: baseline; }
+  .slot > div > * { grid-column: 1; }
+  .slot > div > .talk-meta { grid-column: 2; grid-row: 1; }
+  .participant-list { columns: 4; max-width: none; }
+  /* details in one row: Date | Time | Venue, with the last one taking the remaining width */
+  .facts { display: flex; max-width: none; border-bottom: 1px solid var(--rule); }
+  .facts > div { flex: 0 0 auto; grid-template-columns: 1fr; gap: 0.2rem; padding: 0.9rem 2.5rem; border-bottom: 0; }
+  .facts > div:first-child { padding-left: 0; }
+  .facts > div + div { border-left: 1px solid var(--rule); }
+  .facts > div:last-child { flex: 1 1 0; min-width: 0; padding-right: 0; }
 }
-.photo-strip li { flex: 0 0 auto; scroll-snap-align: start; }
-.photo-strip button {
-  display: block; padding: 0; border: 1px solid var(--rule);
-  border-radius: var(--radius); overflow: hidden; background: var(--surface); cursor: zoom-in;
-  transition: border-color 0.15s ease;
-}
-.photo-strip button:hover { border-color: var(--accent); }
-.photo-strip button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.photo-strip img { display: block; height: 11.5rem; aspect-ratio: 4 / 3; width: auto; object-fit: cover; }
-@media (max-width: 40rem) { .photo-strip img { height: 9rem; } }
-
-/* viewer: dark in both themes, like most photo viewers */
-html.viewer-open { overflow: hidden; }
-.photo-viewer {
-  width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none;
-  margin: 0; padding: 0; border: 0; background: transparent; color: #ecebe7;
-  overflow: hidden;
-}
-.photo-viewer::backdrop { background: rgba(0, 0, 0, 0.88); }
-.photo-viewer[open], .photo-viewer[open]::backdrop { animation: viewer-fade 0.2s ease-out; }
-@keyframes viewer-fade { from { opacity: 0; } }
-.viewer-strip {
-  list-style: none; margin: 0; padding: 0;
-  display: flex; height: 100%;
-  overflow-x: auto; overflow-y: hidden;
-  scroll-snap-type: x mandatory; overscroll-behavior: contain;
-  scrollbar-width: none;
-}
-.viewer-strip::-webkit-scrollbar { display: none; }
-.viewer-strip li {
-  flex: 0 0 100%; height: 100%;
-  display: grid; place-items: center;
-  padding: 3.5rem 4.5rem; box-sizing: border-box;
-  scroll-snap-align: center; scroll-snap-stop: always;
-}
-.viewer-strip img {
-  max-width: 100%; max-height: calc(100vh - 7rem); max-height: calc(100dvh - 7rem);
-  object-fit: contain;
-  border-radius: var(--radius); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-.viewer-btn {
-  position: fixed; display: grid; place-items: center;
-  width: 2.75rem; height: 2.75rem; padding: 0;
-  font: 400 2rem/1 var(--body); color: #ecebe7;
-  background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 50%; cursor: pointer;
-}
-.viewer-btn:hover { border-color: var(--accent); color: var(--accent); }
-.viewer-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.viewer-btn:disabled { opacity: 0.3; cursor: default; border-color: rgba(255, 255, 255, 0.22); color: #ecebe7; }
-.viewer-close { top: 0.75rem; right: 0.75rem; }
-.viewer-prev { left: 0.75rem; top: 50%; transform: translateY(-50%); }
-.viewer-next { right: 0.75rem; top: 50%; transform: translateY(-50%); }
-.viewer-count {
-  position: fixed; left: 0; right: 0; bottom: 0.9rem; margin: 0;
-  text-align: center; font: 500 0.95rem var(--mono); color: #9a978f;
-  pointer-events: none;
-}
-/* phones: photos use the full width; swipe to move, arrows stay out of the way at the bottom */
-@media (max-width: 40rem) {
-  .viewer-strip li { padding: 3.5rem 0.5rem; }
-  .viewer-prev, .viewer-next { top: auto; bottom: 0.4rem; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .photo-viewer[open], .photo-viewer[open]::backdrop { animation: none; }
-  .photo-strip button { transition: none; }
-}
-

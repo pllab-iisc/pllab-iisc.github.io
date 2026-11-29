@@ -7,7 +7,7 @@ Most content (people, courses, publications, alumni) and the shared header and f
 
 ## Files
 ```
-index.html            Home page: hero, News, Research, Joining the lab
+index.html            Home page: hero, Photos, News, Research, Joining the lab
 courses.html          All courses with past offerings
 publications.html     All publications, or one topic at a time
 people.html           Faculty, current members and alumni
@@ -18,12 +18,18 @@ css/
   people.css          People page: faculty cards, member photos, alumni list
   publications.css    Year / topic tabs and the paper list
   event.css           Shared by every event page: event details, programme, participant list
+  photos.css          Photo strip and full-screen photo viewer (home page and event pages)
 events/               One page per event, each with its own programme file:
   iiitb-iisc-meetup-2026.html   IIITB - IISc Meetup, 28 November 2026
-  iiitb-iisc-meetup-2026.js     Programme list for the above
+  iiitb-iisc-meetup-2026.js     Programme and photo list for the above
+  open-day-2024.html / .js      IISc Open Day, 24 February 2024
+  open-day-2025.html / .js      IISc Open Day, 1 March 2025
+  open-day-2026.html / .js      IISc Open Day, 7 March 2026
 js/
   layout.js           Header (nav) and footer for every page, and the el() helper the other scripts use
   event.js            Shared by every event page: draws the programme
+  photos.js           Shared by the home page and every event page: draws the photo strip and viewer
+  home-photos.js      Photos on the home page
   people.js           Faculty and current members
   courses.js          Courses and their offerings
   pubs.js             Publications
@@ -33,11 +39,21 @@ images/
   logo-mark-light.png Single-colour logo mark for the header and footer (darkened in the light theme)
   logo.png            Full logo, used as the link-preview image
   people/             Photos of current members (see "Photos of current members")
+  home/               Photos used only on the home page
+  events/<event>/     Photos of each event
   csa-logo.png, iisc-logo.png   Logos in the footer
 .nojekyll             Tells GitHub Pages to serve the files as they are
 ```
 
 ## How to add or change content
+### Photos on the home page (`js/home-photos.js`)
+They appear in one row just below the hero, newest first. Add a line at the top of `PHOTOS`:
+```js
+{ file: "home/workshop-2027.jpg", alt: "What the photo shows",
+  caption: "Workshop 2027", link: "events/workshop-2027.html" },
+```
+`file` is relative to `images/`, so a photo already on an event page can be used as it is (`"events/open-day-2024/photo-1.jpg"`). `caption` is shown under the photo and in the viewer; with `link` it becomes a link. Both are optional. Resize photos as for event pages (below).
+
 ### News
 In `index.html`, add a new `<li>` at the top of the list under `<!-- News -->`:
 ```html
@@ -82,11 +98,11 @@ Add a line to `PUBS`, at the top of its year:
 The second field is the topic: each topic has its own tab next to "All", and `publications.html#topic-ver` (the key in lower case) opens that tab directly. It must be one of the keys in `TOPICS` (`SA`, `VER`, `SYN`, `LOG`, `SEC`, `SE`, `OTH`). Links ending in `.pdf` show as "PDF", others as "Link".
 
 ### Event pages (`events/`)
-Each event has two files in `events/` with the same name: the page (`.html`) and its programme (`.js`). They share `css/event.css` and `js/event.js`, so a new event needs no new CSS or JavaScript.
+Each event has two files in `events/` with the same name: the page (`.html`) and its programme and photo list (`.js`). They share `css/event.css`, `css/photos.css`, `js/event.js` and `js/photos.js`, so a new event needs no new CSS or JavaScript.
 
 To add an event:
 - Copy an existing event's `.html` and `.js` into `events/` and rename both, for example `workshop-2027.html` and `workshop-2027.js`.
-- In the new `.html`, point the programme script at the new file: `<script src="workshop-2027.js" defer></script>` (keep it before `../js/event.js`).
+- In the new `.html`, point the programme script at the new file: `<script src="workshop-2027.js" defer></script>` (keep it before `../js/event.js` and `../js/photos.js`).
 - Edit the `<title>` and description, the event name in the header and hero, the Local info details and the participant list.
 - Replace the entries in `PROGRAMME` in the new `.js`.
 - Add a News item on the home page linking to `events/workshop-2027.html`.
@@ -98,11 +114,13 @@ To add an event:
   title: "...", speakers: "Name, Name", abstract: "..." },
 { time: "11:05-11:15", pause: "Break" },             // a break, lunch, tea
 ```
-Leave `chair` as `""` if not decided, `title` as `""` to show "Title to be announced", and `abstract` as `""` if there is none.
+Leave out `time` when it isn't known (as on the Open Day 2024 page); the time column is then dropped for that entry. Leave `chair` as `""` if not decided (it shows "to be announced"), or leave it out for a session without a chair, `title` as `""` to show "Title to be announced", and `abstract` as `""` if there is none.
 
 On the day, add `actual: "10:05-10:40"` to a talk or break to show the time it really took (in grey, under the scheduled time), and `cancelled: true` to show "Talk cancelled" in its place (the title and speakers are then hidden).
 
-To add photos, put them in `images/events/<event-name>/` and list them in `PHOTOS` at the end of the event's `.js` file, in the order they should appear: `{ file: "photo-5.jpg" }`. Resize photos to about 1600 px on the long side first; the same file is used for the thumbnail and the full-screen view. They appear in one row just below the hero (scrollable sideways when there are more than fit); with no photos listed, the Photos section and its header link stay hidden.
+While `PROGRAMME` is empty, the Programme section and its header link stay hidden. To show them, add entries.
+
+To add photos, put them in `images/events/<event-name>/` and list them in `PHOTOS` at the end of the event's `.js` file, in the order they should appear: `{ file: "photo-5.jpg", alt: "What the photo shows" }`. `caption` and `link` work as on the home page. Resize photos to about 1600 px on the long side first; the same file is used for the thumbnail and the full-screen view. They appear in one row just below the hero (scrollable sideways when there are more than fit); with no photos listed, the Photos section and its header link stay hidden.
 
 ### Header, nav and footer (`js/layout.js`)
 Edit the nav links in `NAV`, and the address and footer links in `FOOTER`. The change applies to every page.
@@ -117,7 +135,6 @@ Edit the nav links in `NAV`, and the address and footer links in `FOOTER`. The c
   ["newpage", "New page", root + "newpage.html"],
   ```
 - If the page needs its own styles, add `css/newpage.css` and link it after `base.css`.
-
 
 ## Previewing
 

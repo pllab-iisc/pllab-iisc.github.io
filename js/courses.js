@@ -42,17 +42,14 @@
       ]
     },
     {
-      code: "E0 222",
+      code: "UMC 205",
       title: "Automata Theory and Computability",
       url: "http://www.csa.iisc.ac.in/~deepakd/atc-2026/",
-      desc: "Models of computation, with a focus on the links between automata and logic",
+      desc: "A first course in models of computation: finite-state automata, pushdown automata and Turing machines, and what each can and cannot do",
       offerings: [
         ["2026", "http://www.csa.iisc.ac.in/~deepakd/atc-2026/"],
         ["2025", "http://www.csa.iisc.ac.in/~deepakd/atc-2025/"],
-        ["2024", "http://www.csa.iisc.ac.in/~deepakd/atc-2024/"],
-        ["2021", "http://www.csa.iisc.ac.in/~deepakd/atc-2021/"],
-        ["2019", "http://www.csa.iisc.ac.in/~deepakd/atc-2019/"],
-        ["2018", "http://www.csa.iisc.ac.in/~deepakd/atc-2018/"]
+        ["2024", "http://www.csa.iisc.ac.in/~deepakd/atc-2024/"]
       ]
     },
     {
@@ -74,6 +71,17 @@
         ["2025", "http://www.csa.iisc.ac.in/~deepakd/logic-2025/"],
         ["2023", "http://www.csa.iisc.ac.in/~deepakd/logic-2023/"],
         ["2021", "http://www.csa.iisc.ac.in/~deepakd/logic-2021/"]
+      ]
+    },
+    {
+      code: "E0 222",
+      title: "Automata Theory and Computability",
+      url: "http://www.csa.iisc.ac.in/~deepakd/atc-2021/",
+      desc: "Models of computation, with a focus on the links between automata and logic",
+      offerings: [
+        ["2021", "http://www.csa.iisc.ac.in/~deepakd/atc-2021/"],
+        ["2019", "http://www.csa.iisc.ac.in/~deepakd/atc-2019/"],
+        ["2018", "http://www.csa.iisc.ac.in/~deepakd/atc-2018/"]
       ]
     },
     {

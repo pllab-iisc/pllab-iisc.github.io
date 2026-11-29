@@ -27,3 +27,6 @@
 .course .past a:hover { border-color: var(--accent); background: var(--accent-soft); }
 
 @media (max-width: 48rem) { .courses { grid-template-columns: 1fr; } }
+
+/* Wide screens (1440px and up): three cards to a row */
+@media (min-width: 90rem) { .courses { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
