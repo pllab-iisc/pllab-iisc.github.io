@@ -25,10 +25,12 @@
       ["Raseek C", "https://gecskp.ac.in/faculty/20/raseek-c", "", "raseek_c.jpg"],
       ["Alvin George", "", "", ""],
       ["Abhishek Uppar", "https://www.linkedin.com/in/abhishek-u-34159535/", "", "abhishek_uppar.jpeg"],
-      ["Alan Jojo", "https://alanjojo.gitlab.io/", "", "alan_jojo.jpg"]
+      ["Alan Jojo", "https://alanjojo.gitlab.io/", "", "alan_jojo.jpg"],
+      ["Amrit Mahendra Joseph", "", "", "amrit_joseph.jpeg"]
     ]},
     { title: "M.Tech (Research)", people: [
-      ["Vikrant Singh Jaryal", "https://www.csa.iisc.ac.in/people/vikrant-singh-jaryal/", "", "vikrant_jaryal.jpg"]
+      ["Vikrant Singh Jaryal", "https://www.csa.iisc.ac.in/people/vikrant-singh-jaryal/", "", "vikrant_jaryal.jpg"],
+      ["S Sayuj", "https://www.csa.iisc.ac.in/people/s-sayuj/", "", "s_sayuj.jpg"]
     ]},
     { title: "M.Tech", people: [
       ["Rahul Jose", "https://www.csa.iisc.ac.in/people/rahul-jose/", "", "rahul_jose.jpeg"],
@@ -45,7 +47,7 @@
       ["Ayush Priyadarshi", "", "", ""]
     ]},
     { title: "Research Assistant", people: [
-      ["Amrit Mahendra Joseph", "", "", ""]
+      //["Amrit Mahendra Joseph", "", "", "amrit_joseph.jpeg"]
     ]}
   ];
 

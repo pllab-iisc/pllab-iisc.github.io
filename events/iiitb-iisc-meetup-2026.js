@@ -47,7 +47,7 @@ const PROGRAMME = [
     speakers: "Vivek Kumar",
     abstract: "This research focuses on verifying concurrent Spring-based web applications to detect concurrency bugs caused by simultaneous user requests. It uses Java Pathfinder (JPF) to explore different execution interleavings, dependency graphs to identify conflicts, and application-specific properties to distinguish genuine bugs from harmless non-serializable executions, thereby reducing false positives and improving application reliability." },
 
-  { session: "Advancements in Runtime Enforcement", chair: "Alvin George" },
+  { session: "Runtime Enforcement", chair: "Alvin George" },
   { time: "14:00-14:30", actual: "14:22-14:53", kind: "Talk",
     title: "Talk - Advancements in Runtime Enforcement",
     speakers: "Dr. Saumya Shankar",
